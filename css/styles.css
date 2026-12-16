@@ -892,3 +892,10 @@ body.menu-open .header { background: var(--night); }
 /* Cartões de licenças: ícone original do produto, sem fundo nem recoloração */
 .card__icon--logo, .card:hover .card__icon--logo { display: flex; align-items: center; gap: 14px; width: auto; background: none; border-radius: 0; box-shadow: none; }
 .card__icon--logo img { display: block; width: 48px; height: 48px; object-fit: contain; }
+
+/* Bloco "Vamos conversar": WhatsApp e e-mail com o contato visivel */
+.cta__contact { gap: 14px; padding: 14px 28px; text-align: left; }
+.cta__contact svg { flex: none; width: 26px; height: 26px; }
+.cta__contact span { line-height: 1.3; }
+.cta__contact small { display: block; font-size: .78rem; font-weight: 500; opacity: .75; }
+.cta__contact.btn--light svg { color: #1da851; }
