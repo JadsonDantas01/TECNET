@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novo site Tecnet — Apreciação e decisão</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="__FAVICON__" />
+  <style>
+    :root {
+      --brand: #3e4095; --brand-300: #8f91d6; --brand-200: #c7c8f2; --accent: #5bb8f0;
+      --night: #070918; --night-2: #0c0f26; --panel: #11142f;
+      --ink: #f2f3fb; --ink-2: rgba(242,243,251,.8); --muted: #a3a6cc; --line: rgba(143,145,214,.2);
+      --ok: #7ee2b0; --radius: 18px; --ease: cubic-bezier(.2,.7,.2,1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: "Inter", system-ui, sans-serif; color: var(--ink); line-height: 1.6;
+      background: radial-gradient(900px 500px at 100% 0%, rgba(62,64,149,.4), transparent 60%), var(--night);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); }
+    h1, h2, h3 { line-height: 1.2; letter-spacing: -.02em; margin: 0; }
+    p { margin: 0; }
+    .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+    .skip { position: absolute; left: -9999px; top: 8px; background: #fff; color: var(--night); padding: 10px 16px; border-radius: 8px; z-index: 10; }
+    .skip:focus { left: 8px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Cabeçalho */
+    .top { padding: 28px 0 8px; }
+    .top__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .logo { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; --logo-main: #fff; --logo-accent: var(--accent); }
+    .logo svg { width: 46px; height: 46px; }
+    .logo__name { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 1.35rem; letter-spacing: .2em; display: block; padding-bottom: 4px; margin-bottom: 4px; border-bottom: 1.5px solid var(--accent); }
+    .logo__tag { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: .5rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+    .badge { font-size: .78rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--brand-200); background: rgba(62,64,149,.2); }
+
+    .intro { padding: 48px 0 24px; }
+    .intro > * { max-width: 760px; }
+    .eyebrow { font-size: .76rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-300); margin-bottom: 14px; }
+    .intro h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 700; margin-bottom: 18px; }
+    .intro p { color: var(--ink-2); font-size: 1.06rem; }
+    .steps { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; padding: 0; list-style: none; counter-reset: s; }
+    .steps li { counter-increment: s; font-size: .9rem; padding: 8px 14px 8px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); }
+    .steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%; background: var(--brand); color: #fff; font-size: .75rem; font-weight: 700; }
+
+    section.block { padding: 40px 0; }
+    .block__head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    .block__head h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 700; }
+    .block__head p { color: var(--muted); max-width: 60ch; margin-top: 6px; }
+
+    /* Opções */
+    .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .opt {
+      text-align: left; font: inherit; color: inherit; cursor: pointer; display: grid; grid-template-columns: 54px 1fr; gap: 16px;
+      padding: 18px; border-radius: var(--radius); background: var(--panel); border: 1.5px solid var(--line);
+      transition: border-color .3s, background .3s, transform .3s var(--ease);
+    }
+    .opt:hover { border-color: var(--brand-300); transform: translateY(-2px); }
+    .opt[aria-pressed="true"] { border-color: var(--accent); background: linear-gradient(160deg, rgba(62,64,149,.45), var(--panel)); box-shadow: 0 0 0 3px rgba(91,184,240,.15); }
+    .opt__letter { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: .8rem; letter-spacing: .1em; color: var(--brand-200); }
+    .opt h3 { font-size: 1.1rem; font-weight: 600; margin: 2px 0 6px; }
+    .opt p { color: var(--muted); font-size: .88rem; line-height: 1.5; }
+    .opt__rec { display: inline-block; margin-top: 8px; font-size: .72rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: rgba(126,226,176,.14); color: var(--ok); }
+    /* Esquema das seções (claro/escuro) */
+    .scheme { display: grid; gap: 2px; align-content: start; padding: 4px; border-radius: 8px; background: #03040c; border: 1px solid var(--line); height: fit-content; }
+    .scheme i { display: block; height: 6px; border-radius: 2px; background: #1a1d44; }
+    .scheme i.l { background: #e6e8f7; }
+    .scheme i.b { background: var(--brand); }
+    .scheme i.h { height: 14px; background: linear-gradient(135deg, #2a2c68, #070918); }
+
+    /* Pré-visualização */
+    .viewer { border-radius: 22px; border: 1px solid var(--line); background: var(--panel); overflow: hidden; }
+    .viewer__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .viewer__title { font-weight: 600; font-size: .95rem; }
+    .viewer__title span { color: var(--muted); font-weight: 400; }
+    .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: #070918; border: 1px solid var(--line); }
+    .seg button { font: inherit; font-size: .84rem; color: var(--muted); background: none; border: 0; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+    .btn {
+      font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); text-decoration: none;
+      transition: background .25s, border-color .25s;
+    }
+    .btn:hover { border-color: var(--brand-300); background: rgba(255,255,255,.04); }
+    .btn--primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn--primary:hover { background: #4a4db0; border-color: #4a4db0; }
+    .viewer__stage { display: flex; justify-content: center; background: #03040c; padding: 18px; }
+    .viewer__frame { width: 100%; height: 760px; border: 0; border-radius: 12px; background: var(--night); transition: width .45s var(--ease); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+    .viewer__note { padding: 10px 14px; font-size: .82rem; color: var(--muted); border-top: 1px solid var(--line); }
+
+    /* Definido */
+    .done { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; padding: 0; list-style: none; }
+    .done li { position: relative; padding: 12px 14px 12px 44px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-size: .93rem; color: var(--ink-2); }
+    .done li::before { content: "✓"; position: absolute; left: 14px; top: 11px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: .72rem; font-weight: 700; background: rgba(126,226,176,.15); color: var(--ok); }
+    .done strong { color: var(--ink); }
+
+    /* Formulário de decisão */
+    form.decide { display: grid; gap: 14px; }
+    fieldset { margin: 0; padding: 20px 22px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); }
+    legend { padding: 0 8px; margin-left: -8px; font-weight: 600; font-size: 1.02rem; }
+    .q__hint { color: var(--muted); font-size: .88rem; margin: 4px 0 14px; }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice { position: relative; }
+    .choice input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+    .choice span { display: inline-block; padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--line); font-size: .9rem; transition: border-color .2s, background .2s; }
+    .choice input:checked + span { border-color: var(--accent); background: rgba(91,184,240,.12); color: #fff; }
+    .choice input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+    label.f { display: block; font-size: .85rem; color: var(--muted); margin: 14px 0 6px; }
+    input[type=text], textarea {
+      width: 100%; font: inherit; font-size: .95rem; color: var(--ink); background: #070918; border: 1px solid var(--line);
+      border-radius: 12px; padding: 12px 14px;
+    }
+    input[type=text]:focus, textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(91,184,240,.18); }
+    textarea { min-height: 84px; resize: vertical; }
+    .who { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .who label.f { margin-top: 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 20px 22px; border-radius: var(--radius); background: linear-gradient(135deg, rgba(62,64,149,.5), var(--panel)); border: 1px solid var(--line); }
+    .actions p { flex: 1 1 260px; color: var(--ink-2); font-size: .92rem; }
+    .status { min-height: 1.4em; font-size: .88rem; color: var(--ok); margin-top: 10px; }
+
+    footer { padding: 40px 0 56px; color: var(--muted); font-size: .85rem; text-align: center; }
+
+    @media (max-width: 960px) {
+      .options { grid-template-columns: 1fr; }
+      .done { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .who { grid-template-columns: 1fr; }
+      .viewer__stage { padding: 8px; }
+      .viewer__frame { height: 640px; }
+      .opt { grid-template-columns: 40px 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <mask id="tn-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+        <rect width="64" height="64" fill="#fff"/>
+        <circle cx="10" cy="33" r="5.6" fill="#000"/><circle cx="32" cy="55" r="5.6" fill="#000"/><circle cx="48.5" cy="15.5" r="8.5" fill="#000"/>
+      </mask>
+      <symbol id="tn-globe" viewBox="5 6 54 54">
+        <g fill="none" style="stroke: var(--logo-main, #3e4095)" stroke-width="3.4" stroke-linecap="round" mask="url(#tn-cut)">
+          <circle cx="32" cy="33" r="22"/><ellipse cx="32" cy="33" rx="8" ry="22"/><path d="M10 33h44"/>
+        </g>
+        <g style="fill: var(--logo-accent, #1e9be0)">
+          <circle cx="10" cy="33" r="3.2"/><circle cx="32" cy="55" r="3.2"/>
+          <path d="M48.5 8c.65 4.9 2.6 6.85 7.5 7.5-4.9.65-6.85 2.6-7.5 7.5-.65-4.9-2.6-6.85-7.5-7.5 4.9-.65 6.85-2.6 7.5-7.5z"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="top">
+    <div class="wrap top__row">
+      <span class="logo" role="img" aria-label="Tecnet — Desde 2014, soluções em tecnologia">
+        <svg aria-hidden="true"><use href="#tn-globe"/></svg>
+        <span aria-hidden="true"><span class="logo__name">TECNET</span><span class="logo__tag">Desde 2014 · Soluções em tecnologia</span></span>
+      </span>
+      <span class="badge">Rascunho para revisão · __DATA__</span>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <div class="wrap intro">
+      <p class="eyebrow">Novo site institucional</p>
+      <h1>Apreciação e decisão das opções do novo site</h1>
+      <p>Este documento reúne a proposta do novo site da Tecnet para avaliação. Navegue pelas opções visuais,
+        confira o que já está definido e registre sua decisão sobre os pontos em aberto. Nenhum login é necessário.</p>
+      <ol class="steps" aria-label="Como usar este documento">
+        <li>Compare as opções visuais</li>
+        <li>Revise o que já está definido</li>
+        <li>Registre suas decisões e envie</li>
+      </ol>
+    </div>
+
+    <!-- 1. OPÇÕES VISUAIS -->
+    <section class="block" aria-labelledby="t-opcoes">
+      <div class="wrap">
+        <div class="block__head">
+          <div>
+            <h2 id="t-opcoes">1. Opções visuais</h2>
+            <p>O conteúdo é o mesmo nas três opções; muda a distribuição entre seções escuras e claras.
+              Selecione uma opção para vê-la funcionando abaixo — é possível rolar, clicar e interagir.</p>
+          </div>
+        </div>
+
+        <div class="options" role="group" aria-label="Escolha a opção para visualizar">
+          <button class="opt" type="button" data-opt="escuro" aria-pressed="true">
+            <span class="scheme" aria-hidden="true"><i class="h"></i><i></i><i></i><i></i><i></i><i class="l"></i><i class="b"></i><i></i><i class="l"></i><i class="b"></i><i></i><i></i></span>
+            <span>
+              <span class="opt__letter">OPÇÃO A</span>
+              <h3>Escuro</h3>
+              <p>Site quase todo em azul-noite com o azul da marca. Só os planos Microsoft 365 e a Ética ficam claros.</p>
+              <span class="opt__rec">Versão atual · recomendada</span>
+            </span>
+          </button>
+          <button class="opt" type="button" data-opt="alternado" aria-pressed="false">
+            <span class="scheme" aria-hidden="true"><i class="h"></i><i></i><i class="l"></i><i></i><i></i><i class="l"></i><i class="b"></i><i></i><i class="l"></i><i class="b"></i><i class="l"></i><i></i></span>
+            <span>
+              <span class="opt__letter">OPÇÃO B</span>
+              <h3>Alternado</h3>
+              <p>Seções escuras e claras se intercalam. Sobre, Microsoft 365, Ética e Contato ficam em lavanda suave.</p>
+            </span>
+          </button>
+          <button class="opt" type="button" data-opt="claro" aria-pressed="false">
+            <span class="scheme" aria-hidden="true"><i class="h"></i><i></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="b"></i><i></i><i class="l"></i><i class="b"></i><i class="l"></i><i></i></span>
+            <span>
+              <span class="opt__letter">OPÇÃO C</span>
+              <h3>Claro com abertura escura</h3>
+              <p>Abertura, suporte e rodapé escuros; a maior parte do conteúdo em fundo claro para leitura.</p>
+            </span>
+          </button>
+        </div>
+
+        <div class="viewer">
+          <div class="viewer__bar">
+            <p class="viewer__title" id="viewerTitle" aria-live="polite">Opção A — Escuro <span>· pré-visualização interativa</span></p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <div class="seg" role="group" aria-label="Tamanho da tela">
+                <button type="button" data-w="100%" aria-pressed="true">Computador</button>
+                <button type="button" data-w="820px" aria-pressed="false">Tablet</button>
+                <button type="button" data-w="390px" aria-pressed="false">Celular</button>
+              </div>
+              <button class="btn" type="button" id="openFull">Abrir em tela cheia ↗</button>
+            </div>
+          </div>
+          <div class="viewer__stage">
+            <iframe class="viewer__frame" id="frame" title="Pré-visualização da opção selecionada do site"></iframe>
+          </div>
+          <p class="viewer__note">Dica: em “Abrir em tela cheia” a opção abre em uma nova aba, como um site normal. O formulário de contato e os links externos são demonstrativos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. JÁ DEFINIDO -->
+    <section class="block" aria-labelledby="t-definido">
+      <div class="wrap">
+        <div class="block__head">
+          <div>
+            <h2 id="t-definido">2. O que já está definido</h2>
+            <p>Itens decididos durante a criação e aplicados nas três opções.</p>
+          </div>
+        </div>
+        <ul class="done">
+          <li><strong>Cor da marca:</strong> azul #3e4095, com fundo azul-noite nas áreas escuras.</li>
+          <li><strong>Logo oficial:</strong> globo + rede + IA, “Desde 2014 · Soluções em tecnologia”.</li>
+          <li><strong>Fundação:</strong> “Desde 2014” em todo o site.</li>
+          <li><strong>Fabricantes:</strong> Microsoft, Adobe e CorelDRAW (sem Lenovo e HP).</li>
+          <li><strong>Abertura interativa:</strong> rede de partículas, painel 3D e título com palavra rotativa.</li>
+          <li><strong>Soluções:</strong> 6 cartões que expandem com os serviços de cada solução.</li>
+          <li><strong>Sobre:</strong> mapa do Brasil com a conexão Abreu e Lima (PE) ↔ São Paulo (SP).</li>
+          <li><strong>Contatos:</strong> PE (81) 3541-4912 · SP (11) 3230-2592 · sac@tecnetbr.com.</li>
+          <li><strong>Suporte:</strong> SLAs de 2h a 12h, portal de chamados e e-mail suporte@tecnetbr.com.</li>
+          <li><strong>Responsivo:</strong> testado em computador, tablet e celular.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. DECISÕES -->
+    <section class="block" aria-labelledby="t-decisoes">
+      <div class="wrap">
+        <div class="block__head">
+          <div>
+            <h2 id="t-decisoes">3. Decisões pendentes</h2>
+            <p>Suas respostas ficam salvas neste navegador enquanto você preenche. Ao final, envie por e-mail, copie ou baixe.</p>
+          </div>
+        </div>
+
+        <form class="decide" id="decide" novalidate>
+          <fieldset>
+            <legend>Quem está avaliando</legend>
+            <div class="who">
+              <div><label class="f" for="nome">Nome</label><input type="text" id="nome" name="Avaliador" autocomplete="name" /></div>
+              <div><label class="f" for="area">Área / cargo</label><input type="text" id="area" name="Área" autocomplete="organization-title" /></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3.1 Qual opção visual deve ser adotada?</legend>
+            <p class="q__hint">Veja as opções na seção 1.</p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="Opção visual" value="A — Escuro" /><span>A — Escuro</span></label>
+              <label class="choice"><input type="radio" name="Opção visual" value="B — Alternado" /><span>B — Alternado</span></label>
+              <label class="choice"><input type="radio" name="Opção visual" value="C — Claro com abertura escura" /><span>C — Claro com abertura escura</span></label>
+            </div>
+            <label class="f" for="c-visual">Ajustes desejados (opcional)</label>
+            <textarea id="c-visual" name="Ajustes visuais"></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>3.2 Há outros fabricantes além de Microsoft, Adobe e CorelDRAW?</legend>
+            <p class="q__hint">Os nomes aparecem na faixa “Revenda autorizada”.</p>
+            <label class="f" for="fab">Fabricantes a incluir (separe por vírgula)</label>
+            <input type="text" id="fab" name="Outros fabricantes" />
+          </fieldset>
+
+          <fieldset>
+            <legend>3.3 Os serviços listados no cartão “Adobe Creative Cloud” estão corretos?</legend>
+            <p class="q__hint">Inclui Acrobat Pro, licenças para equipes e educação, console de administração e “mais de 20 apps”.</p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="Textos Adobe" value="Aprovado" /><span>Aprovado</span></label>
+              <label class="choice"><input type="radio" name="Textos Adobe" value="Precisa de ajuste" /><span>Precisa de ajuste</span></label>
+            </div>
+            <label class="f" for="c-adobe">Correções (opcional)</label>
+            <textarea id="c-adobe" name="Correções Adobe"></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>3.4 Os serviços do cartão “Adoção do Copilot” estão corretos?</legend>
+            <p class="q__hint">Avaliação do ambiente, governança de dados, licenciamento e treinamento dos usuários.</p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="Textos Copilot" value="Aprovado" /><span>Aprovado</span></label>
+              <label class="choice"><input type="radio" name="Textos Copilot" value="Precisa de ajuste" /><span>Precisa de ajuste</span></label>
+            </div>
+            <label class="f" for="c-copilot">Correções (opcional)</label>
+            <textarea id="c-copilot" name="Correções Copilot"></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>3.5 Formulário de contato</legend>
+            <p class="q__hint">Hoje ele abre o aplicativo de e-mail do visitante com a mensagem pronta para sac@tecnetbr.com.</p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="Formulário" value="Manter abrindo o e-mail" /><span>Manter abrindo o e-mail</span></label>
+              <label class="choice"><input type="radio" name="Formulário" value="Integrar serviço de formulários (envio direto)" /><span>Integrar envio direto</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3.6 Redes sociais e Código de Conduta</legend>
+            <label class="f" for="redes">Links oficiais das redes sociais (Instagram, LinkedIn etc.)</label>
+            <input type="text" id="redes" name="Redes sociais" />
+            <p class="q__hint" style="margin-top:14px">O Código de Conduta será disponibilizado em PDF no site?</p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="Código de Conduta (PDF)" value="Sim, vamos enviar o PDF" /><span>Sim, vamos enviar o PDF</span></label>
+              <label class="choice"><input type="radio" name="Código de Conduta (PDF)" value="Não, manter link para contato" /><span>Não, manter contato</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3.7 Comentários gerais</legend>
+            <label class="f" for="geral">Outras observações sobre textos, imagens ou funcionalidades</label>
+            <textarea id="geral" name="Comentários gerais"></textarea>
+          </fieldset>
+
+          <div class="actions">
+            <p>Envie suas respostas a quem está conduzindo o projeto do site.</p>
+            <button class="btn btn--primary" type="button" id="sendMail">Enviar por e-mail</button>
+            <button class="btn" type="button" id="copy">Copiar respostas</button>
+            <button class="btn" type="button" id="download">Baixar (.txt)</button>
+            <button class="btn" type="button" id="clear">Limpar</button>
+          </div>
+          <p class="status" id="status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Tecnet Corporation do Brasil · Documento de revisão do novo site · __DATA__</div>
+  </footer>
+
+  <!-- Páginas das opções (geradas automaticamente a partir do site) -->
+  <script type="application/json" id="opcoes">__OPCOES_JSON__</script>
+
+  <script>
+  (() => {
+    const $ = (s, el = document) => el.querySelector(s);
+    const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+    const PAGES = JSON.parse($('#opcoes').textContent);
+    const NAMES = { escuro: 'Opção A — Escuro', alternado: 'Opção B — Alternado', claro: 'Opção C — Claro com abertura escura' };
+    const frame = $('#frame');
+    let current = 'escuro';
+
+    /* ---- Opções ---- */
+    const show = (key) => {
+      current = key;
+      frame.srcdoc = PAGES[key];
+      $$('.opt').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opt === key)));
+      $('#viewerTitle').innerHTML = `${NAMES[key]} <span>· pré-visualização interativa</span>`;
+    };
+    $$('.opt').forEach((b) => b.addEventListener('click', () => {
+      show(b.dataset.opt);
+      if (window.innerWidth < 960) $('.viewer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+    show(current);
+
+    /* ---- Tamanho da tela ---- */
+    $$('.seg button').forEach((b) => b.addEventListener('click', () => {
+      $$('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      frame.style.width = b.dataset.w;
+    }));
+
+    /* ---- Tela cheia (nova aba) ---- */
+    $('#openFull').addEventListener('click', () => {
+      const url = URL.createObjectURL(new Blob([PAGES[current]], { type: 'text/html' }));
+      const w = window.open(url, '_blank');
+      if (!w) $('#status').textContent = 'O navegador bloqueou a nova aba. Permita pop-ups para este arquivo.';
+    });
+
+    /* ---- Respostas: salvar, resumir, enviar ---- */
+    const form = $('#decide');
+    const KEY = 'tecnet-revisao-site';
+    const fields = () => $$('input, textarea', form);
+
+    const save = () => {
+      const data = {};
+      fields().forEach((el) => {
+        if (el.type === 'radio') { if (el.checked) data[el.name] = el.value; }
+        else data[el.id] = el.value;
+      });
+      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+    };
+    const load = () => {
+      let data = {};
+      try { data = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+      fields().forEach((el) => {
+        if (el.type === 'radio') el.checked = data[el.name] === el.value;
+        else if (data[el.id] != null) el.value = data[el.id];
+      });
+    };
+    form.addEventListener('input', save);
+    form.addEventListener('change', save);
+    load();
+
+    const summary = () => {
+      const lines = ['REVISÃO DO NOVO SITE TECNET', `Data: ${new Date().toLocaleDateString('pt-BR')}`, ''];
+      $$('fieldset', form).forEach((fs) => {
+        lines.push(`■ ${$('legend', fs).textContent.trim()}`);
+        const seen = new Set();
+        fields().filter((el) => fs.contains(el)).forEach((el) => {
+          if (el.type === 'radio') {
+            if (seen.has(el.name)) return; seen.add(el.name);
+            const checked = $$(`input[name="${el.name}"]`, fs).find((r) => r.checked);
+            lines.push(`  ${el.name}: ${checked ? checked.value : '(sem resposta)'}`);
+          } else {
+            lines.push(`  ${el.name}: ${el.value.trim() || '(em branco)'}`);
+          }
+        });
+        lines.push('');
+      });
+      return lines.join('\n');
+    };
+    const status = (msg) => { $('#status').textContent = msg; };
+
+    $('#sendMail').addEventListener('click', () => {
+      const who = $('#nome').value.trim();
+      const subject = `Revisão do novo site Tecnet${who ? ' — ' + who : ''}`;
+      window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary())}`;
+      status('Abrindo seu aplicativo de e-mail com as respostas. Informe o destinatário e envie.');
+    });
+    $('#copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(summary()); status('Respostas copiadas. Cole no e-mail, Teams ou WhatsApp.'); }
+      catch (e) { status('Não foi possível copiar automaticamente. Use “Baixar (.txt)”.'); }
+    });
+    $('#download').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([summary()], { type: 'text/plain;charset=utf-8' }));
+      a.download = `revisao-site-tecnet${$('#nome').value.trim() ? '-' + $('#nome').value.trim().toLowerCase().replace(/\s+/g, '-') : ''}.txt`;
+      a.click();
+      status('Arquivo de respostas baixado.');
+    });
+    $('#clear').addEventListener('click', () => {
+      if (!confirm('Apagar todas as respostas preenchidas?')) return;
+      form.reset(); try { localStorage.removeItem(KEY); } catch (e) {}
+      status('Respostas apagadas.');
+    });
+  })();
+  </script>
+</body>
+</html>

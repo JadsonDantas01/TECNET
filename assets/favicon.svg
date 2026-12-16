@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <circle cx="10" cy="33" r="5.6" fill="#000"/>
+      <circle cx="32" cy="55" r="5.6" fill="#000"/>
+      <circle cx="48.5" cy="15.5" r="8.5" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#3e4095"/>
+  <g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" mask="url(#cut)">
+    <circle cx="32" cy="33" r="22"/>
+    <ellipse cx="32" cy="33" rx="8" ry="22"/>
+    <path d="M10 33h44"/>
+  </g>
+  <g fill="#5bb8f0">
+    <circle cx="10" cy="33" r="3.2"/>
+    <circle cx="32" cy="55" r="3.2"/>
+    <path d="M48.5 8c.65 4.9 2.6 6.85 7.5 7.5-4.9.65-6.85 2.6-7.5 7.5-.65-4.9-2.6-6.85-7.5-7.5 4.9-.65 6.85-2.6 7.5-7.5z"/>
+  </g>
+</svg>
