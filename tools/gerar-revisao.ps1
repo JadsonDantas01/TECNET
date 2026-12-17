@@ -22,6 +22,8 @@ function Build-Page([string]$page) {
   $page = $page.Replace('<link rel="stylesheet" href="css/styles.css" />', "<style>`n$css`n</style>")
   $page = $page.Replace('<script src="js/main.js"></script>', "<script>`n$js`n</script>")
   $page = $page.Replace('href="assets/favicon.svg"', "href=`"$favData`"")
+  # O PDF vai embutido uma unica vez no arquivo (marcador trocado pelo navegador) e abre como download
+  $page = $page.Replace('href="assets/docs/codigo-de-conduta-tecnet.pdf" target="_blank" rel="noopener"', 'href="%%PDF_CODIGO%%" download="codigo-de-conduta-tecnet.pdf"')
   # Logos dos produtos embutidos, para o arquivo unico nao depender da pasta assets
   foreach ($logo in Get-ChildItem (Join-Path $root 'assets\logos') -Filter *.svg) {
     $logoData = 'data:image/svg+xml;base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes($logo.FullName))
@@ -54,8 +56,10 @@ $opcoes = [ordered]@{
 $json = $opcoes | ConvertTo-Json -Compress
 if ($json.Contains('</')) { throw 'JSON contem "</" sem escape.' }
 
+$pdfData = 'data:application/pdf;base64,' + [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $root 'assets\docs\codigo-de-conduta-tecnet.pdf')))
+
 $data = (Get-Date).ToString('dd/MM/yyyy')
-$out = $template.Replace('__OPCOES_JSON__', $json).Replace('__DATA__', $data).Replace('__FAVICON__', $favData)
+$out = $template.Replace('__OPCOES_JSON__', $json).Replace('__DATA__', $data).Replace('__FAVICON__', $favData).Replace('__PDF_CODIGO__', $pdfData)
 
 $outDir = Join-Path $root 'revisao'
 New-Item -ItemType Directory -Force $outDir | Out-Null

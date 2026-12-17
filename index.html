@@ -171,9 +171,9 @@
     <!-- ============ SOBRE ============ -->
     <section class="section about" id="sobre">
       <div class="container about__grid">
-        <!-- Mapa pontilhado do Brasil com a conexão entre os escritórios -->
+        <!-- Mapa pontilhado do Brasil ligando SP e PE, com uma lupa sobre Abreu e Lima e Janga (a poucos km uma da outra) -->
         <div class="about__map reveal" aria-hidden="true">
-          <svg class="brmap" id="brMap" viewBox="0 0 400 400">
+          <svg class="brmap" id="brMap" viewBox="0 -68 438 470">
             <defs>
               <radialGradient id="mapFade" cx="55%" cy="45%" r="60%">
                 <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
@@ -193,26 +193,42 @@
 
             <g id="mapDots" mask="url(#mapMask)"></g>
 
+            <!-- São Paulo e Pernambuco no mapa do Brasil -->
+            <path class="brmap__lead" d="M389 136 L 380 75"/>
             <path id="brArc" class="brmap__arc" d="M271 289 Q 372 252 389 136" pathLength="1"/>
             <circle class="brmap__runner" r="3">
               <animateMotion dur="2.8s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
                 <mpath href="#brArc"/>
               </animateMotion>
             </circle>
-
-            <g class="brmap__pin brmap__pin--pe" transform="translate(389 136)">
-              <circle class="brmap__halo" r="22"/>
-              <circle class="brmap__ring" r="7"/>
-              <circle class="brmap__dot" r="6"/>
-            </g>
             <g class="brmap__pin brmap__pin--sp" transform="translate(271 289)">
               <circle class="brmap__halo" r="22"/>
               <circle class="brmap__ring" r="7"/>
               <circle class="brmap__dot" r="6"/>
             </g>
+            <text class="brmap__label" x="256" y="316" text-anchor="end">São Paulo</text>
+            <g class="brmap__pin" transform="translate(389 136)">
+              <circle class="brmap__halo" r="22"/>
+              <circle class="brmap__ring" r="7"/>
+              <circle class="brmap__dot" r="6"/>
+            </g>
+            <text class="brmap__label" x="378" y="116" text-anchor="end">Pernambuco</text>
 
-            <text class="brmap__label" x="378" y="116" text-anchor="end">Abreu e Lima · PE</text>
-            <text class="brmap__label" x="258" y="318" text-anchor="end">São Paulo · SP</text>
+            <!-- Lupa -->
+            <circle class="brmap__lens" cx="366" cy="6" r="70"/>
+            <path class="brmap__arc" d="M338 -4 Q 374 -14 394 20" pathLength="1"/>
+            <g class="brmap__pin" transform="translate(338 -4)">
+              <circle class="brmap__halo" r="15"/>
+              <circle class="brmap__ring" r="5"/>
+              <circle class="brmap__dot" r="5"/>
+            </g>
+            <g class="brmap__pin brmap__pin--janga" transform="translate(394 20)">
+              <circle class="brmap__halo" r="15"/>
+              <circle class="brmap__ring" r="5"/>
+              <circle class="brmap__dot" r="5"/>
+            </g>
+            <text class="brmap__label brmap__label--lens" x="356" y="-26" text-anchor="middle">Abreu e Lima</text>
+            <text class="brmap__label brmap__label--lens" x="368" y="48" text-anchor="middle">Janga, Paulista</text>
           </svg>
         </div>
 
@@ -220,9 +236,9 @@
           <p class="eyebrow reveal">Sobre a Tecnet</p>
           <h2 class="about__title reveal">Desde 2014 conectando empresas à <span class="grad-blue">melhor tecnologia.</span></h2>
           <p class="about__lead reveal">
-            Nascemos em Pernambuco e hoje atendemos todo o Brasil a partir de nossos escritórios em
-            Abreu e Lima (PE) e Alphaville (SP). Nossa missão é simplificar a tecnologia para que cada
-            cliente cresça com segurança.
+            Nascemos em Pernambuco e hoje atendemos todo o Brasil a partir de Abreu e Lima e do Janga,
+            em Paulista (PE), e de Alphaville (SP). Nossa missão é simplificar a tecnologia para que
+            cada cliente cresça com segurança.
           </p>
           <div class="values">
             <div class="value reveal">
@@ -251,8 +267,8 @@
           <span class="stat__label">Pacotes de serviços Microsoft</span>
         </div>
         <div class="stat reveal">
-          <span class="stat__num" data-count="2">2</span>
-          <span class="stat__label">Escritórios · PE e SP</span>
+          <span class="stat__num" data-count="3">3</span>
+          <span class="stat__label">Cidades · PE e SP</span>
         </div>
         <div class="stat reveal">
           <span class="stat__num"><span data-count="2">2</span>h</span>
@@ -680,7 +696,7 @@
         <blockquote class="ethics__quote">
           “Ética e integridade orientam cada decisão — com clientes, parceiros e colaboradores.”
         </blockquote>
-        <a href="#contato" class="link">Conheça nosso Código de Conduta <span aria-hidden="true">→</span></a>
+        <a href="assets/docs/codigo-de-conduta-tecnet.pdf" target="_blank" rel="noopener" class="link">Leia nosso Código de Conduta (PDF) <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -734,22 +750,8 @@
             <label for="f-name">Nome</label>
           </div>
           <div class="field">
-            <input id="f-company" name="company" type="text" placeholder=" " autocomplete="organization" />
-            <label for="f-company">Empresa / Órgão</label>
-          </div>
-          <div class="field">
             <input id="f-email" name="email" type="email" placeholder=" " required autocomplete="email" />
             <label for="f-email">E-mail</label>
-          </div>
-          <div class="field">
-            <select id="f-topic" name="topic">
-              <option>Cotação de licenças</option>
-              <option>Adobe Creative Cloud</option>
-              <option>Serviços Microsoft 365</option>
-              <option>Suporte técnico</option>
-              <option>Outro assunto</option>
-            </select>
-            <label for="f-topic" class="label--static">Assunto</label>
           </div>
           <div class="field">
             <textarea id="f-msg" name="message" rows="4" placeholder=" " required></textarea>

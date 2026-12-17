@@ -397,8 +397,8 @@
     if (!ok) { status.textContent = 'Preencha nome, e-mail válido e mensagem.'; return; }
 
     const d = Object.fromEntries(new FormData(form));
-    const subject = `[Site] ${d.topic} — ${d.name}`;
-    const body = `Nome: ${d.name}\nEmpresa/Órgão: ${d.company || '-'}\nE-mail: ${d.email}\nAssunto: ${d.topic}\n\n${d.message}`;
+    const subject = `[Site] Contato — ${d.name}`;
+    const body = `Nome: ${d.name}\nE-mail: ${d.email}\n\n${d.message}`;
     window.location.href = `mailto:sac@tecnetbr.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     status.textContent = 'Abrindo seu aplicativo de e-mail…';
   });

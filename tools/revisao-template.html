@@ -259,7 +259,7 @@
           <li><strong>Fabricantes:</strong> Microsoft, Adobe e CorelDRAW (sem Lenovo e HP).</li>
           <li><strong>Abertura interativa:</strong> rede de partículas, painel 3D e título com palavra rotativa.</li>
           <li><strong>Soluções:</strong> 6 cartões que expandem com os serviços de cada solução.</li>
-          <li><strong>Sobre:</strong> mapa do Brasil com a conexão Abreu e Lima (PE) ↔ São Paulo (SP).</li>
+          <li><strong>Sobre:</strong> mapa do Brasil com São Paulo e Pernambuco, e uma lupa com Abreu e Lima e Janga (Paulista).</li>
           <li><strong>Contatos:</strong> PE (81) 3541-4912 · SP (11) 3230-2592 · sac@tecnetbr.com.</li>
           <li><strong>Suporte:</strong> SLAs de 2h a 12h, portal de chamados e e-mail suporte@tecnetbr.com.</li>
           <li><strong>Responsivo:</strong> testado em computador, tablet e celular.</li>
@@ -378,6 +378,8 @@
     const $ = (s, el = document) => el.querySelector(s);
     const $$ = (s, el = document) => [...el.querySelectorAll(s)];
     const PAGES = JSON.parse($('#opcoes').textContent);
+    const PDF_CODIGO = '__PDF_CODIGO__';
+    for (const k in PAGES) PAGES[k] = PAGES[k].replace('%%PDF_CODIGO%%', () => PDF_CODIGO);
     const NAMES = { escuro: 'Opção A — Escuro', alternado: 'Opção B — Alternado', claro: 'Opção C — Claro com abertura escura' };
     const frame = $('#frame');
     let current = 'escuro';
